@@ -5,9 +5,6 @@ Write methods that manipulate Table and column info here
 """
 
 
-
-
-
 class Table:
 
     def __init__(self, columns, primary_key, alter, checks, index, partitioned_by, tablespace, schema, table_name):

@@ -5,6 +5,7 @@ import constants
 from data_type_match import get_func_for_data_type, data_func_map
 from custom_providers import provider_dict_map
 from lambda_function import lambda_handler
+import unittest
 import time
 # Write tests here
 
@@ -188,7 +189,7 @@ class ParseTesting(TestCase):
         func = func_dict.get("func")
         params = func_dict.get("params")
 
-        result = func(**params)
+        result = func(**params) # type: ignore
 
         print(result)
 
@@ -201,7 +202,7 @@ class ParseTesting(TestCase):
         func = func_dict.get("func")
         params = func_dict.get("params")
 
-        result = func(**params)
+        result = func(**params) # type: ignore
 
         print(result)
 
@@ -213,7 +214,7 @@ class ParseTesting(TestCase):
         func = func_dict.get("func")
         params = func_dict.get("params")
 
-        result = func(**params)
+        result = func(**params) # type: ignore
 
         print(result)
 
@@ -225,7 +226,7 @@ class ParseTesting(TestCase):
         func = func_dict.get("func")
         params = func_dict.get("params")
 
-        result = func(**params)
+        result = func(**params) # type: ignore
 
         print(result)
 
@@ -237,7 +238,7 @@ class ParseTesting(TestCase):
         func = func_dict.get("func")
         params = func_dict.get("params")
 
-        result = func(**params)
+        result = func(**params) # type: ignore
 
         print(result)
 
@@ -256,10 +257,10 @@ class ParseTesting(TestCase):
             func = func_dict.get("func")
             params = func_dict.get("params")
 
-            if "custom" in func.__name__:
-                result = func(params)
+            if "custom" in func.__name__: # type: ignore
+                result = func(params) # type: ignore
             else:
-                result = func(**params)
+                result = func(**params) # type: ignore
 
             print(key + ": " + str(result))
 
@@ -616,3 +617,6 @@ class ParseTesting(TestCase):
 
         result = lambda_handler(req, None)
         print(json.dumps(result, indent=4, default=str))
+
+if __name__ == '__main__':
+    unittest.main()

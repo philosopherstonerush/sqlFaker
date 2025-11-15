@@ -1,11 +1,10 @@
 import json
 import sys
-
-from data_type_match import get_func_for_data_type
 from simple_ddl_parser import DDLParser
-from services import AWSResponse, Table, Reference, Column, Result
-from custom_providers import provider_dict_map, get_provider_function
-from extract_custom_data import TableCustomData
+from .data_type_match import get_func_for_data_type
+from .services import AWSResponse, Table, Reference, Column, Result
+from .custom_providers import provider_dict_map, get_provider_function
+from .extract_custom_data import TableCustomData
 
 """
 
@@ -108,7 +107,7 @@ def generate_data(ddl_script, custom_data=None, size=10, opt=False):
             primary_key = table.get_primary_key()
 
             if custom_data:
-                table_obj = table_obj_dict[table_name]
+                table_obj = table_obj_dict[table_name] # type: ignore
                 # {"colname1': <object>, 'colname2': <object>}
                 col_obj_dict = table_obj.ret_col_obj()
 
@@ -121,7 +120,7 @@ def generate_data(ddl_script, custom_data=None, size=10, opt=False):
                 is_primary_key = False
 
                 if custom_data:
-                    col_in_custom_data = True if column_name in col_obj_dict else False
+                    col_in_custom_data = True if column_name in col_obj_dict else False # type: ignore
 
                 res_obj = Result(table_name, column_name)
 
@@ -143,15 +142,15 @@ def generate_data(ddl_script, custom_data=None, size=10, opt=False):
                     is_referring_table_provided = True if result.get(ref.get_table_name(), None) is not None else False
 
                 if is_referring_table_provided:
-                    already_have_value = result.get(ref.get_table_name()).get(ref.get_column_name(), None)
+                    already_have_value = result.get(ref.get_table_name()).get(ref.get_column_name(), None) # type: ignore
                     if already_have_value is not None:
                         res_obj.set_generated_data_list(already_have_value.get_generated_data_list())
-                        result.get(table_name).update({column_name: res_obj})
+                        result.get(table_name).update({column_name: res_obj}) # type: ignore
                     else:
                         # Store the referring table name and column name to the dict with the result object.
                         # We skip generating value for this column as the data is dependent on another table.
-                        col_with_references.update({ref.get_table_name(): {ref.get_column_name(): res_obj}})
-                        result.get(table_name).update({column_name: res_obj})
+                        col_with_references.update({ref.get_table_name(): {ref.get_column_name(): res_obj}}) # type: ignore
+                        result.get(table_name).update({column_name: res_obj}) # type: ignore
                     continue
 
                 if is_primary_key:
@@ -159,14 +158,14 @@ def generate_data(ddl_script, custom_data=None, size=10, opt=False):
                     col.set_nullable_false()
 
                 if col_in_custom_data:
-                    generated_data = _get_data(col, rows_to_generate, col_obj_dict[column_name].provider)
+                    generated_data = _get_data(col, rows_to_generate, col_obj_dict[column_name].provider) # type: ignore
                 else:
                     generated_data = _get_data(col, rows_to_generate)
                 res_obj.set_generated_data_list(generated_data)
-                result.get(table_name).update({column_name: res_obj})
+                result.get(table_name).update({column_name: res_obj}) # type: ignore
 
                 if is_referenced is True:
-                    referring_res_obj = col_with_references.get(table_name).get(column_name)
+                    referring_res_obj = col_with_references.get(table_name).get(column_name) # type: ignore
                     referring_res_obj.set_generated_data_list(generated_data)
 
         for table in result:
@@ -195,7 +194,7 @@ def _get_data(col, size, subprovider=None):
             func, param = get_provider_function(subprovider)
             res = []
             for i in range(size):
-                value = func(None if i == 0 else value)
+                value = func(None if i == 0 else value) # type: ignore
                 res.append(value)
             return res
         if subprovider != "NONE":
@@ -216,16 +215,16 @@ def _get_data_by_data_type(col, size):
         data_type = "SERIAL"
     generator = get_func_for_data_type(data_type)
     func = generator.get("func")
-    params = generator.get("params")
+    params = generator.get("params", "")
 
     if data_type == "SERIAL":
-        return func(params)
+        return func(params) # type: ignore
     else:
         res = []
-        if "custom" in func.__name__:
+        if "custom" in func.__name__: # type: ignore
             for _ in range(size):
-                res.append(func(params))
+                res.append(func(params)) # type: ignore
         else:
             for _ in range(size):
-                res.append(func(**params))
+                res.append(func(**params)) # type: ignore
         return res

@@ -1,5 +1,5 @@
 from faker import Faker
-from constants import MySQLDataType
+from .constants import MySQLDataType
 
 fake = Faker()
 from datetime import datetime

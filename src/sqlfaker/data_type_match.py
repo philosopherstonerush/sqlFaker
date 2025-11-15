@@ -1,14 +1,15 @@
 import datetime
 
-from constants import MySQLDataType, PostgreSqlDataType, OracleDataType, MSSQLDataType
+from .constants import MySQLDataType, PostgreSqlDataType, OracleDataType, MSSQLDataType
 from faker import Faker
 
 fake = Faker()
 
-
 # custom generation code
 
 def intrange_custom(params=None):
+    if(not params):
+        raise Exception("intrange_custom is given None as a parameter")
     lowerBound = fake.pyint(**params)
     return f"[{lowerBound}, {lowerBound + fake.pyint()}]"
 
