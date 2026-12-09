@@ -6,3 +6,4 @@ dist/
 .idea
 .venv/
 tests/
+__pycache__/

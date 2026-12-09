@@ -67,7 +67,7 @@ Given a list of
 
 """
 
-
+# custom_data must be parsed and passed as a dict
 def generate_data(ddl_script, custom_data=None, size=10, opt=False):
     try:
 
@@ -174,18 +174,11 @@ def generate_data(ddl_script, custom_data=None, size=10, opt=False):
                 result[table][key] = value.get_generated_data_list()
 
         if opt:
-            return AWSResponse(
-                status_code=200,
-                body=json.dumps(result, default=str)
-            ).get_json_response()
+            return result
         else:
             return result
     except Exception as e:
-        return AWSResponse(
-            status_code=400,
-            body=json.dumps(str(e))
-        ).get_json_response()
-
+        return {}
 
 def _get_data(col, size, subprovider=None):
     if subprovider:
